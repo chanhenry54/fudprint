@@ -1,6 +1,7 @@
 import type {Metadata, Viewport} from 'next'
 import Link from 'next/link'
 
+import {Logo} from '@/components/logo'
 import {ServiceWorkerRegistration} from '@/components/service-worker-registration'
 import {APP_COLORS, APP_DESCRIPTION, APP_NAME, APP_SHORT_NAME} from '@/lib/app'
 
@@ -23,8 +24,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    {media: '(prefers-color-scheme: light)', color: APP_COLORS.light.surface},
-    {media: '(prefers-color-scheme: dark)', color: APP_COLORS.dark.surface},
+    {media: '(prefers-color-scheme: light)', color: APP_COLORS.light.background},
+    {media: '(prefers-color-scheme: dark)', color: APP_COLORS.dark.background},
   ],
 }
 
@@ -32,9 +33,9 @@ const RootLayout: React.FC<LayoutProps<'/'>> = ({children}) => {
   return (
     <html lang="en">
       <body className="min-h-dvh font-sans antialiased">
-        <header className="border-b border-border bg-surface px-4 py-3">
-          <Link href="/" className="font-bold text-foreground no-underline">
-            {APP_NAME}
+        <header className="border-b border-border bg-background px-4 py-3">
+          <Link href="/" className="block w-fit text-accent">
+            <Logo className="h-8 w-auto" />
           </Link>
         </header>
         <main className="mx-auto max-w-5xl p-4">{children}</main>

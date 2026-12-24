@@ -6,10 +6,10 @@
  *
  * 1. Ramps: four color families, each from 50 (lightest) to 950 (darkest). Change a hex
  *    value here to retune a shade everywhere it's used. `@theme static` always emits them as
- *    CSS variables and also makes utilities like `bg-pine-600`, though components should prefer
+ *    CSS variables and also makes utilities like `bg-berry-600`, though components should prefer
  *    the semantic tokens below.
- *      ink      cool neutrals: page, cards, text and borders
- *      pine     green: the accent (links, buttons)
+ *      ink      neutrals: page, cards, text and borders (100 is the warm cream behind the logo)
+ *      berry    the brand color: the logo and the accent (links, buttons). 600 is the logo's color
  *      poppy    red: danger, errors and deleting
  *      mustard  warning: things that need attention soon
  * 2. Semantic tokens: what each color is for (`--background`, `--accent`, ...), pointing at a
@@ -18,14 +18,14 @@
  *
  * `--color-*: initial` drops Tailwind's default palette, so `text-red-700` or `bg-white` make
  * no CSS and a hard-coded color can't slip past the tokens. `src/app/theme.test.ts` fails if a
- * component uses one, or if the copies in `src/lib/app.ts`, `public/offline.html` and
- * `src/app/icon.svg` drift from this file.
+ * component uses one, or if the copies in `src/lib/app.ts`, `public/offline.html`,
+ * `src/app/icon.svg` and `brand/logo.svg` drift from this file.
  */
 @theme static {
   --color-*: initial;
 
   --color-ink-50: #ffffff;
-  --color-ink-100: #f7f7f5;
+  --color-ink-100: #fef5ef;
   --color-ink-200: #e6edf3;
   --color-ink-300: #d8dee4;
   --color-ink-400: #9198a1;
@@ -36,17 +36,17 @@
   --color-ink-900: #1f2428;
   --color-ink-950: #161a1d;
 
-  --color-pine-50: #eef7f1;
-  --color-pine-100: #d5ecdd;
-  --color-pine-200: #aedcbf;
-  --color-pine-300: #6fbf8f;
-  --color-pine-400: #4ea673;
-  --color-pine-500: #3a8a5e;
-  --color-pine-600: #2f6f4f;
-  --color-pine-700: #285b42;
-  --color-pine-800: #234a37;
-  --color-pine-900: #1d3d2e;
-  --color-pine-950: #0f2219;
+  --color-berry-50: #fcf1f2;
+  --color-berry-100: #f8e0e2;
+  --color-berry-200: #f1c4c8;
+  --color-berry-300: #eba0a6;
+  --color-berry-400: #d87480;
+  --color-berry-500: #bd5762;
+  --color-berry-600: #a1434f;
+  --color-berry-700: #873642;
+  --color-berry-800: #6f2e38;
+  --color-berry-900: #5a2830;
+  --color-berry-950: #321418;
 
   --color-poppy-50: #fef3f2;
   --color-poppy-100: #fee4e2;
@@ -80,7 +80,7 @@
   --foreground: light-dark(var(--color-ink-900), var(--color-ink-200));
   --muted: light-dark(var(--color-ink-600), var(--color-ink-400));
   --border: light-dark(var(--color-ink-300), var(--color-ink-800));
-  --accent: light-dark(var(--color-pine-600), var(--color-pine-300));
+  --accent: light-dark(var(--color-berry-600), var(--color-berry-300));
   --danger: light-dark(var(--color-poppy-700), var(--color-poppy-400));
   --warning: light-dark(var(--color-mustard-600), var(--color-mustard-400));
   color-scheme: light dark;
