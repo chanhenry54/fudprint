@@ -8,7 +8,7 @@ Guidance for Claude Code (and humans) working in this repository.
 
 fudprint: a personal tracker for the restaurants, cafes and other food and drink places the user has been to or wants to try. It's an installable Next.js web app (PWA) backed by Supabase. Its development practices and scaffolding come from [weekly-meal-plan](https://github.com/jxk58/Weekly-Meal-Plan), but the two are separate products: don't carry over that app's features or domain rules.
 
-- **Requirements baseline:** not written yet. When it is, it goes in `fudprint_prd.md`, and this line links to it. Until then, don't guess at product behavior: ask. Once it exists, read the relevant section before building a feature, and don't edit it to record new decisions.
+- **Requirements baseline:** [fudprint_prd.md](fudprint_prd.md). Read the relevant section before building a feature, and refer to requirements by their IDs (`P1`, `L3`). Don't edit it to record new decisions. Where it leaves a question open, such as the map provider, ask.
 - **Decisions log:** [DECISIONS.md](DECISIONS.md) records every decision that shapes the project, and later those that clarify, change or go beyond the PRD. Add an entry in the same change that implements the decision. Entries are append-only: to reverse a decision, add a new entry that supersedes the old one and mark the old one `Superseded by D-NNN`. Don't rewrite or delete history.
 - **Precedence:** where the two conflict, the latest accepted entry in DECISIONS.md wins over the PRD.
 - **Status:** foundation only. The app shell, a placeholder home page, the database client and health check, PWA support, unit and Playwright tests, and CI are in place. There are no tables or features yet, and the Supabase and Vercel projects haven't been created. Update this file when the structure or commands change.
@@ -114,7 +114,7 @@ Before you call a change done, `npm run check` and `npm run build` must both pas
 - Vitest can't render `async` Server Components. Keep the logic out of them, test that logic directly, and leave whole-page flows to end-to-end tests.
 - End-to-end tests are Playwright specs in `e2e/` (D-005). They run against a production build on port 3100 at desktop and phone sizes, with `E2E_DATABASE_URL` pointing at a throwaway Postgres that they migrate. Find elements by role and label, the way a person would. Every user-facing CRUD flow gets an e2e test, and a spec that writes data clears the tables it uses before each test.
 - DB-backed service tests run against a real Postgres (local or CI service container), not mocks or SQLite. They read `TEST_DATABASE_URL` and use `it.skipIf(!testDatabaseUrl)`; CI provides a Postgres service and sets it. Test files run one at a time (`fileParallelism: false`) because they share that database. Import services in tests with `vi.mock('server-only', () => ({}))` and `// @vitest-environment node`.
-- Once there is a PRD, each acceptance criterion you implement should have at least one test that covers it.
+- Each PRD requirement you implement ("Done when") should have at least one test that covers it.
 - Bug fixes start with a failing test.
 
 ## Code style
