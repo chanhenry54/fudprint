@@ -141,4 +141,6 @@ Before you call a change done, `npm run check` and `npm run build` must both pas
 - Commits are small and focused, with an imperative subject line (`Add the first table`).
 - A schema change and its migration go in the same commit.
 - A change that implements a new decision includes its DECISIONS.md entry.
+- Every PR that changes something a person can see shows that it works in its description, under a `## UI testing` heading: one line on what was recorded, then the media at desktop (1280 × 800) and phone (Pixel 7) size, taken from a production build. Use recordings for flows and screenshots for static changes.
+- PR media goes on the shared orphan branch `docs/pr-media`, in one folder per PR, and that branch is never merged. Embed GIFs and PNGs with their `https://raw.githubusercontent.com/chanhenry54/fudprint/docs/pr-media/<folder>/<file>` URL, and link the full-quality MP4s. The repo is public, so record only made-up data. A PR with nothing to see says so instead.
 - Don't commit `.env.local`, `node_modules/`, `.next/` or editor files. Keep `.gitignore` current.
