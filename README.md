@@ -1,6 +1,6 @@
 # fudprint
 
-An installable web app (PWA) built with Next.js (TypeScript, React), Drizzle ORM and PostgreSQL (Supabase). The product requirements aren't written yet; so far this is the project's foundation.
+A personal tracker for the restaurants, cafes and other food and drink places you've been to or want to try. It's an installable web app (PWA) built with Next.js (TypeScript, React), Drizzle ORM and PostgreSQL (Supabase). The product requirements aren't written yet; so far this is the project's foundation.
 
 - Decisions: [DECISIONS.md](DECISIONS.md)
 - Conventions: [CLAUDE.md](CLAUDE.md)

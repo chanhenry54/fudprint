@@ -6,7 +6,7 @@ Guidance for Claude Code (and humans) working in this repository.
 
 ## Project
 
-fudprint: an installable Next.js web app (PWA) backed by Supabase. Its development practices and scaffolding come from [weekly-meal-plan](https://github.com/jxk58/Weekly-Meal-Plan), but the two are separate products: don't carry over that app's features or domain rules.
+fudprint: a personal tracker for the restaurants, cafes and other food and drink places the user has been to or wants to try. It's an installable Next.js web app (PWA) backed by Supabase. Its development practices and scaffolding come from [weekly-meal-plan](https://github.com/jxk58/Weekly-Meal-Plan), but the two are separate products: don't carry over that app's features or domain rules.
 
 - **Requirements baseline:** not written yet. When it is, it goes in `fudprint_prd.md`, and this line links to it. Until then, don't guess at product behavior: ask. Once it exists, read the relevant section before building a feature, and don't edit it to record new decisions.
 - **Decisions log:** [DECISIONS.md](DECISIONS.md) records every decision that shapes the project, and later those that clarify, change or go beyond the PRD. Add an entry in the same change that implements the decision. Entries are append-only: to reverse a decision, add a new entry that supersedes the old one and mark the old one `Superseded by D-NNN`. Don't rewrite or delete history.

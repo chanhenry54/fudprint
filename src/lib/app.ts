@@ -4,8 +4,8 @@ export const APP_NAME = 'fudprint'
 /** The name under the home screen icon, where there's room for about 12 characters. */
 export const APP_SHORT_NAME = 'fudprint'
 
-// TODO: describe the product here once the requirements are written.
-export const APP_DESCRIPTION = 'The fudprint web app.'
+export const APP_DESCRIPTION =
+  'A personal tracker for restaurants, cafes and other places to eat and drink.'
 
 /**
  * Colors for the installed app's title bar and splash screen, which can't read CSS variables.
