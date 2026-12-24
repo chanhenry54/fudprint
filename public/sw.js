@@ -2,7 +2,7 @@
 // app, and so a page that can't load shows an offline message instead of the browser's error.
 // It never caches pages, data or Server Action responses: an installed app must not show stale data.
 // Bump OFFLINE_CACHE when offline.html changes, so installed apps fetch the new copy.
-const OFFLINE_CACHE = 'offline-v1'
+const OFFLINE_CACHE = 'offline-v2'
 const OFFLINE_URL = '/offline.html'
 
 self.addEventListener('install', (event) => {

@@ -48,6 +48,7 @@ src/
     db/client.ts       # lazy getDb()
     services/          # business logic: plain async functions using getDb()
 public/                # static files: sw.js (service worker), offline.html, icons/ (PWA icons)
+brand/                 # the logo as a standalone SVG, for use outside the app
 drizzle/               # generated SQL migrations (commit them)
 e2e/                   # Playwright end-to-end tests
 drizzle.config.ts
@@ -130,7 +131,8 @@ Before you call a change done, `npm run check` and `npm run build` must both pas
   - Next.js files that need a default export (pages, layouts) declare the component as a `const` and end with `export default Name`. Route handlers use `export const GET = async () => {...}`.
 - Use the `@/` import alias inside `src/`, except in `src/server/db/schema.ts`.
 - Prefer small, explicit functions over clever abstractions. Don't build for scale the app doesn't need, but keep the layering clean.
-- Colors come only from the semantic tokens (`bg-surface`, `text-muted`, `border-danger`, ...), which point at the ramps in `src/app/globals.css` with `light-dark()` (D-007). Don't use Tailwind's `dark:` variant. Tailwind's default palette is turned off, and `src/app/theme.test.ts` rejects raw colors and checks the hex copies in `src/lib/app.ts`, `public/offline.html` and `src/app/icon.svg`.
+- Colors come only from the semantic tokens (`bg-surface`, `text-muted`, `border-danger`, ...), which point at the ramps in `src/app/globals.css` with `light-dark()` (D-007). Don't use Tailwind's `dark:` variant. Tailwind's default palette is turned off, and `src/app/theme.test.ts` rejects raw colors and checks the hex copies in `src/lib/app.ts`, `public/offline.html`, `src/app/icon.svg` and `brand/logo.svg`.
+- The logo is `<Logo />` in `src/components/logo.tsx`, and the app icon is its smiley "u" (D-011). `logo.test.tsx` fails if the shapes in `brand/logo.svg` or `src/app/icon.svg` differ from it. The icon PNGs and `favicon.ico` are rendered from `icon.svg`, so render them again when it changes.
 - UI must work at phone width. Use semantic HTML and give forms real `<label>`s.
 
 ## Git workflow

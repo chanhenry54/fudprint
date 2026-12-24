@@ -9,12 +9,12 @@ export const APP_DESCRIPTION =
 
 /**
  * Colors for the installed app's title bar and splash screen, which can't read CSS variables.
- * They copy `--surface` and `--background` from `src/app/globals.css` (D-007);
+ * They copy `--background` from `src/app/globals.css` (D-007);
  * `src/app/theme.test.ts` fails if they drift.
  */
 export const APP_COLORS = {
-  light: {surface: '#ffffff', background: '#f7f7f5'},
-  dark: {surface: '#1f2428', background: '#161a1d'},
+  light: {background: '#fef5ef'},
+  dark: {background: '#161a1d'},
 } as const
 
 /** The service worker's URL. It lives in `public/` so it can control the whole origin. */

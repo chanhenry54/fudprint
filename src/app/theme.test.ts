@@ -14,7 +14,7 @@ const read = (path: string): string => readFileSync(join(root, path), 'utf8')
 
 const css = read('src/app/globals.css')
 
-/** `--color-pine-600: #2f6f4f` and friends: the ramps. */
+/** `--color-berry-600: #a1434f` and friends: the ramps. */
 const ramps = new Map(
   [...css.matchAll(/--color-([a-z]+-\d+):\s*(#[0-9a-f]{6});/g)].map(([, name, hex]) => [name, hex]),
 )
@@ -27,7 +27,7 @@ const step = (name: string): string => {
   return hex
 }
 
-/** `--accent: light-dark(var(--color-pine-600), var(--color-pine-300))`, resolved to hex. */
+/** `--accent: light-dark(var(--color-berry-600), var(--color-berry-300))`, resolved to hex. */
 const tokens: Record<Mode, Record<string, string>> = {light: {}, dark: {}}
 for (const [, name, light, dark] of css.matchAll(
   /--([a-z]+):\s*light-dark\(var\(--color-([a-z]+-\d+)\),\s*var\(--color-([a-z]+-\d+)\)\);/g,
@@ -68,7 +68,7 @@ const sourceFiles = (dir: string): string[] =>
 describe('color tokens', () => {
   it('has four full ramps from 50 to 950', () => {
     const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
-    for (const family of ['ink', 'pine', 'poppy', 'mustard']) {
+    for (const family of ['ink', 'berry', 'poppy', 'mustard']) {
       for (const step of steps)
         expect(ramps.has(`${family}-${step}`), `${family}-${step}`).toBe(true)
     }
@@ -94,10 +94,7 @@ describe('color tokens', () => {
   })
 
   it.each<Mode>(['light', 'dark'])('matches the installed app colors in %s mode', (mode) => {
-    expect(APP_COLORS[mode]).toEqual({
-      surface: tokens[mode].surface,
-      background: tokens[mode].background,
-    })
+    expect(APP_COLORS[mode]).toEqual({background: tokens[mode].background})
   })
 
   it('matches the offline page', () => {
@@ -119,8 +116,14 @@ describe('color tokens', () => {
 
   it('matches the app icon', () => {
     const svg = read('src/app/icon.svg')
+    expect(svg).toContain(`fill="${tokens.light.background}"`)
     expect(svg).toContain(`fill="${tokens.light.accent}"`)
-    expect(svg).toContain(`stroke="${tokens.light.surface}"`)
+  })
+
+  it('matches the standalone logo file', () => {
+    const svg = read('brand/logo.svg')
+    expect(svg).toContain(`fill="${tokens.light.background}"`)
+    expect(svg).toContain(`fill="${tokens.light.accent}"`)
   })
 
   it('keeps components on the tokens, not raw colors or dark: variants', () => {

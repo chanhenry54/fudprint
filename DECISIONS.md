@@ -150,3 +150,15 @@ The first ten entries carry over choices already proven in [weekly-meal-plan](ht
 **Decision:** Production gets its own Supabase project, used only by Vercel's Production environment. Local development and Vercel's Preview and Development environments use a second, dev project. Every migration runs on dev first, and on production just before the change that needs it is deployed. CI uses its own throwaway Postgres (D-003).
 
 **Consequences:** Neither project exists yet. Keep production strings out of `.env.local`. Supabase's free plan allows two active projects per person, which weekly-meal-plan's two may already use, so creating these may need a paid plan or another arrangement; record that choice as a new entry.
+
+### D-011: The fudprint logo, its smiley "u" as the app icon, and colors to match
+
+- **Date:** 2026-12-24
+- **Status:** Accepted
+- **PRD reference:** New
+
+**Context:** D-006 shipped a placeholder icon, and D-007 borrowed weekly-meal-plan's palette until fudprint had its own look. The owner chose a rounded "fudprint" wordmark whose "u" is a smiley face with its tongue out, in `#a1434f`, with a background to complement it.
+
+**Decision:** The wordmark is redrawn as vector shapes in `src/components/logo.tsx` and shown in the header, with a standalone copy in `brand/logo.svg`. The app icon is only the smiley "u", in `#a1434f` on the warm cream `#fef5ef`. The `berry` ramp replaces `pine` as the accent, with the logo's color at 600, and `#fef5ef` becomes the light page background (`ink-100`). In dark mode the logo uses the accent's lighter step (`berry-300`) on the dark background. The header, the installed app's title bar and the splash screen use the page background, so the logo always sits on it.
+
+**Consequences:** This replaces the placeholder icon in D-006 and the green accent in D-007; the rest of both still applies. The accent is now a muted red, close to `danger`, so destructive actions need a clear label or icon and can't rely on color alone.
