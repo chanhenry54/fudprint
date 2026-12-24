@@ -1,0 +1,2 @@
+# Normalize line endings to LF in the repo and working tree (Prettier expects LF, also on Windows).
+* text=auto eol=lf

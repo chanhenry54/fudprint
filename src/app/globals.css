@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+/*
+ * Color design tokens (D-007). Colors are set in two layers, and only
+ * in this file:
+ *
+ * 1. Ramps: four color families, each from 50 (lightest) to 950 (darkest). Change a hex
+ *    value here to retune a shade everywhere it's used. `@theme static` always emits them as
+ *    CSS variables and also makes utilities like `bg-pine-600`, though components should prefer
+ *    the semantic tokens below.
+ *      ink      cool neutrals: page, cards, text and borders
+ *      pine     green: the accent (links, buttons)
+ *      poppy    red: danger, errors and deleting
+ *      mustard  warning: things that need attention soon
+ * 2. Semantic tokens: what each color is for (`--background`, `--accent`, ...), pointing at a
+ *    ramp step for light mode and one for dark mode, through `light-dark()`. `color-scheme`
+ *    picks the mode from the device's setting. Components use only these, through utilities such as `bg-surface`, `text-muted` and `border-danger`.
+ *
+ * `--color-*: initial` drops Tailwind's default palette, so `text-red-700` or `bg-white` make
+ * no CSS and a hard-coded color can't slip past the tokens. `src/app/theme.test.ts` fails if a
+ * component uses one, or if the copies in `src/lib/app.ts`, `public/offline.html` and
+ * `src/app/icon.svg` drift from this file.
+ */
+@theme static {
+  --color-*: initial;
+
+  --color-ink-50: #ffffff;
+  --color-ink-100: #f7f7f5;
+  --color-ink-200: #e6edf3;
+  --color-ink-300: #d8dee4;
+  --color-ink-400: #9198a1;
+  --color-ink-500: #818b98;
+  --color-ink-600: #656d76;
+  --color-ink-700: #424a53;
+  --color-ink-800: #30363d;
+  --color-ink-900: #1f2428;
+  --color-ink-950: #161a1d;
+
+  --color-pine-50: #eef7f1;
+  --color-pine-100: #d5ecdd;
+  --color-pine-200: #aedcbf;
+  --color-pine-300: #6fbf8f;
+  --color-pine-400: #4ea673;
+  --color-pine-500: #3a8a5e;
+  --color-pine-600: #2f6f4f;
+  --color-pine-700: #285b42;
+  --color-pine-800: #234a37;
+  --color-pine-900: #1d3d2e;
+  --color-pine-950: #0f2219;
+
+  --color-poppy-50: #fef3f2;
+  --color-poppy-100: #fee4e2;
+  --color-poppy-200: #ffcdc9;
+  --color-poppy-300: #ffa39c;
+  --color-poppy-400: #ff7b72;
+  --color-poppy-500: #f04438;
+  --color-poppy-600: #d92d20;
+  --color-poppy-700: #b42318;
+  --color-poppy-800: #912018;
+  --color-poppy-900: #7a271a;
+  --color-poppy-950: #55160c;
+
+  --color-mustard-50: #fff8e5;
+  --color-mustard-100: #ffefc2;
+  --color-mustard-200: #ffdf8a;
+  --color-mustard-300: #f2c94c;
+  --color-mustard-400: #d29922;
+  --color-mustard-500: #bf8700;
+  --color-mustard-600: #9a6700;
+  --color-mustard-700: #7d4e00;
+  --color-mustard-800: #633c01;
+  --color-mustard-900: #4d2d00;
+  --color-mustard-950: #2e1a00;
+}
+
+:root {
+  /* Each token is light-dark(light mode, dark mode). */
+  --background: light-dark(var(--color-ink-100), var(--color-ink-950));
+  --surface: light-dark(var(--color-ink-50), var(--color-ink-900));
+  --foreground: light-dark(var(--color-ink-900), var(--color-ink-200));
+  --muted: light-dark(var(--color-ink-600), var(--color-ink-400));
+  --border: light-dark(var(--color-ink-300), var(--color-ink-800));
+  --accent: light-dark(var(--color-pine-600), var(--color-pine-300));
+  --danger: light-dark(var(--color-poppy-700), var(--color-poppy-400));
+  --warning: light-dark(var(--color-mustard-600), var(--color-mustard-400));
+  color-scheme: light dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Keep element defaults in the base layer so Tailwind utilities can override them. */
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+  }
+
+  a {
+    color: var(--accent);
+  }
+}
